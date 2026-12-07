@@ -58,8 +58,22 @@ nextflow.config         params, profiles
 conf/                   base (resources), lpc (LSF), pmbb_v4 (release paths), test
 modules/local/          one process per file
 bin/                    the Python each process calls
+containers/             our images (Dockerfile + VERSION), pushed to ghcr.io/halllab by CI
 tests/                  make_test_data.py, the synthetic data it writes, the test catalog
 ```
+
+## Containers
+
+Every process runs in a container; the pipeline never activates a venv. Our own images
+live in `containers/<name>/` and are built by `.github/workflows/containers.yml`:
+
+| image | used by | tag |
+|---|---|---|
+| `ghcr.io/halllab/hall-py` | `bin/*.py` | `containers/hall-py/VERSION` |
+
+Tags are immutable: CI refuses to push a VERSION that already exists. To change an
+image, edit it and bump its VERSION in the same commit. SAIGE is pinned at 1.5.0
+(`/project/hall/tools/saige/1.5.0/saige_1.5.0.sif` on the LPC).
 
 ## Tests
 

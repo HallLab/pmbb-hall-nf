@@ -1,0 +1,6 @@
+unit,phenotype,sample_filter,ancestries,arms,mask_schemes
+hl_broad,hl_broad,,,exwas;burden,
+hl_bilateral,hl_bilateral,,,exwas;burden,
+tinnitus,tinnitus,,,exwas;burden,
+bc,breast_cancer_female,no_crep,,burden,brava
+bc_crep,breast_cancer_female,,combined,burden,brava

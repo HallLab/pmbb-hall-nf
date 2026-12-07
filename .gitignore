@@ -1,0 +1,21 @@
+# Nextflow run state
+work/
+.nextflow/
+.nextflow.log*
+results/
+results_test/
+
+# Never commit real data. Synthetic fixtures under tests/data/ are the only exception.
+*.bgen
+*.bgi
+*.pgen
+*.pvar
+*.psam
+*.bed
+*.bim
+*.fam
+*.vcf
+*.vcf.gz
+*.parquet
+*.sif
+__pycache__/
